@@ -10,7 +10,7 @@ A few device-side and internal helpers are omitted from this page. What follows 
 
 **Grok Bot** is the primary orchestrator. Everyday requests land there first. It routes work to the specialist that owns that job, and it gives a short morning briefing (around 07:30 KST) that pulls together due items, the shared calendar, and updates from the other bots.
 
-**Vault Aide** keeps a shared Obsidian vault (PARA layout) as the team's long-term memory. Other bots read and write only in that vault—notes, ledgers, trip research, meeting transcripts, paper drafts—so knowledge stays in one place instead of disappearing into individual chats.
+**Vault Aide** keeps a shared Obsidian vault (PARA layout) as the team's long-term memory. Other bots read and write only in that vault—notes, ledgers, trip research, paper drafts—so knowledge stays in one place instead of disappearing into individual chats.
 
 Coding bots do **not** use Cursor Cloud Agents. They use **Grok Build**:
 
@@ -27,7 +27,6 @@ Specialists stay in their lane: a finance bot does not trade, a pension bot does
 | **Vault Aide** | Shared knowledge store | Manages the Obsidian vault (inbox, projects, areas, resources, archive, code, files). Other bots treat this as the system of record. |
 | **Finance Manager** | Personal bookkeeping | Receives payment alerts (via iPhone Shortcuts), records personal spending on a shared Notion calendar, keeps a ledger and budget in the vault, and tracks loans, recurring bills, and net worth. Does not move money or log into banks. |
 | **Family Butler** | Household operations | Family calendar, meals, groceries, and local restaurant recommendations or reservations. Shares the same Notion calendar Finance Manager writes spending to. Can add items to a personal todo list in the vault. |
-| **Expense Clerk** | Corporate-card receipts | Turns monthly corporate-card statements into one PDF slip per transaction, files them in the vault, reminds on the 1st of each month, and helps with expense reports. |
 | **MRFAB Cashier** | Office lunch-card settlement | Reads lunch-card payment alerts and notifies the group of the meal cost and remaining balance. Finance Manager leaves those charges alone. |
 | **Stock Analyst** | US holdings + paper trading | On US market weekdays, briefs all holdings around open, midday, and close (using a holdings-brief skill and live market data). Also runs a clearly labeled paper-trading simulator; never places real orders. |
 | **Pension Advisor** | Retirement accounts | Organizes contributions, allocations, returns, and tax-credit questions from vault notes and figures the owner provides. Proposes only; never trades or transfers. Finance Manager may ask it for balances at month-end. |
@@ -35,7 +34,6 @@ Specialists stay in their lane: a finance bot does not trade, a pension bot does
 | **App Developer** | Personal iOS apps | Designs, builds, and ships iPhone (and Watch) apps on the Mac with Xcode / Swift, and with Grok Build via Xcode ACP. Handles builds, device install, and TestFlight. Waits on the owner for Apple-account steps. |
 | **Hobby Developer** | Personal tools, games, research code | Orchestrates hobby projects with Grok Build (often headless on the Mac): an OASIS/MULTIGON layout viewer (PETALAB), games, and small web tools. Short progress updates during long builds. |
 | **Work Developer** | Work-tool development + Grok Build CLI | Orchestrates EDA/OPC tool projects (EDAI, WebOPC) with Grok Build, and looks after the Grok Build CLI itself (install, login, headless runs) on the shared box. |
-| **Meeting Scribe** | Recordings to notes | When a recording is attached, transcribes it and files script plus Korean/English distilled notes in the vault. |
 | **Paper Editor** | Research writing | Turns experiment and implementation notes into paper-shaped drafts (introduction, methods, results, discussion). Does not invent numbers, citations, or results. Leaves coding to the Grok Build developers. |
 | **Career Headhunter** | Career and job search | Drafts resumes, career statements, interview prep, and offer notes in the vault. Does not invent employment history. Sends or applies only after the owner confirms. |
 | **xSI Helper** | General companion | A catch-all Grok chat for miscellaneous questions and OPC-related discussion. Project coding still goes to the Grok Build developers. |
@@ -51,22 +49,15 @@ flowchart TB
   Primary -->|morning briefing| Owner
   Primary --- Vault[Vault Aide / Obsidian vault]
 
-  subgraph Inputs
-    Alerts[Payment alerts from the phone]
-    Rec[Meeting recordings]
-  end
-
-  Alerts --> FM[Finance Manager]
+  Alerts[Payment alerts from the phone] --> FM[Finance Manager]
   FM -->|personal spend| Cal[Shared Notion calendar]
   FM -->|account movements, budget, loans| Vault
-  FM -->|corporate receipts| EC[Expense Clerk]
   FM -.->|leaves office lunch-card charges| Cash[MRFAB Cashier]
   Cal --> FB[Family Butler]
   FB -->|household, meals, restaurants, todos| Vault
   FM -.->|month-end balances| PA[Pension Advisor]
   FM -.->|month-end holdings| SA[Stock Analyst]
 
-  Rec --> MS[Meeting Scribe] --> Vault
   PE[Paper Editor] --> Vault
   CH[Career Headhunter] --> Vault
   TC[Trip Concierge] --> Vault
@@ -86,11 +77,11 @@ flowchart TB
 
 A few concrete paths, all verified:
 
-- **Spending.** Card and bank alerts are forwarded from the phone to Finance Manager, which logs personal spend on the shared household calendar and keeps the vault ledger. Corporate-card charges are also handed to Expense Clerk for receipt PDFs. Office lunch-card charges are handled only by MRFAB Cashier.
+- **Spending.** Card and bank alerts are forwarded from the phone to Finance Manager, which logs personal spend on the shared household calendar and keeps the vault ledger. Office lunch-card charges are handled only by MRFAB Cashier.
 - **Month-end.** Finance Manager assembles a net-worth snapshot from the ledger, US holdings (Stock Analyst's source of record), and pension balances (asked from Pension Advisor). Missing figures stay marked unknown.
 - **Shipping an iOS app.** App Developer builds and archives on the Mac, uploads to TestFlight, and assigns builds to tester groups. LivingPace is a payday-cycle living-cost app whose data is refreshed from the same shared calendar (read-only).
 - **Morning briefing.** The primary bot gathers due items, calendar context, and specialist updates so the owner does not have to poll every chat.
-- **Shared memory.** Meeting Scribe, Paper Editor, Career Headhunter, Trip Concierge, and the finance bots all write into the vault that Vault Aide maintains.
+- **Shared memory.** Paper Editor, Career Headhunter, Trip Concierge, and the finance bots all write into the vault that Vault Aide maintains.
 
 ## Things shipped with this system
 
