@@ -27,7 +27,7 @@ Specialists stay in their lane: a finance bot does not trade, a pension bot does
 | **Vault Aide** | Shared knowledge store | Manages the Obsidian vault (inbox, projects, areas, resources, archive, code, files). Other bots treat this as the system of record. |
 | **Finance Manager** | Personal bookkeeping | Receives payment alerts (via iPhone Shortcuts), records personal spending on a shared Notion calendar, keeps a ledger and budget in the vault, and tracks loans, recurring bills, and net worth. Does not move money or log into banks. |
 | **Family Butler** | Household operations | Family calendar, meals, groceries, and local restaurant recommendations or reservations. Shares the same Notion calendar Finance Manager writes spending to. Can add items to a personal todo list in the vault. |
-| **MRFAB Cashier** | Office lunch-card settlement | Reads lunch-card payment alerts and notifies the group of the meal cost and remaining balance. Finance Manager leaves those charges alone. |
+| **Lunch Cashier** | Office lunch-card settlement | Reads lunch-card payment alerts and notifies the group of the meal cost and remaining balance. Finance Manager leaves those charges alone. |
 | **Stock Analyst** | US holdings + paper trading | On US market weekdays, briefs all holdings around open, midday, and close (using a holdings-brief skill and live market data). Also runs a clearly labeled paper-trading simulator; never places real orders. |
 | **Pension Advisor** | Retirement accounts | Organizes contributions, allocations, returns, and tax-credit questions from vault notes and figures the owner provides. Proposes only; never trades or transfers. Finance Manager may ask it for balances at month-end. |
 | **Trip Concierge** | Korea–Japan travel | Watches Korean Air fares between Seoul and Sapporo, Okinawa, Fukuoka, and Tokyo (round trips of a fixed length) and helps plan those trips. Daily fare digest in the morning. |
@@ -52,7 +52,7 @@ flowchart TB
   Alerts[Payment alerts from the phone] --> FM[Finance Manager]
   FM -->|personal spend| Cal[Shared Notion calendar]
   FM -->|account movements, budget, loans| Vault
-  FM -.->|leaves office lunch-card charges| Cash[MRFAB Cashier]
+  FM -.->|leaves office lunch-card charges| Cash[Lunch Cashier]
   Cal --> FB[Family Butler]
   FB -->|household, meals, restaurants, todos| Vault
   FM -.->|month-end balances| PA[Pension Advisor]
@@ -77,7 +77,7 @@ flowchart TB
 
 A few concrete paths, all verified:
 
-- **Spending.** Card and bank alerts are forwarded from the phone to Finance Manager, which logs personal spend on the shared household calendar and keeps the vault ledger. Office lunch-card charges are handled only by MRFAB Cashier.
+- **Spending.** Card and bank alerts are forwarded from the phone to Finance Manager, which logs personal spend on the shared household calendar and keeps the vault ledger. Office lunch-card charges are handled only by Lunch Cashier.
 - **Month-end.** Finance Manager assembles a net-worth snapshot from the ledger, US holdings (Stock Analyst's source of record), and pension balances (asked from Pension Advisor). Missing figures stay marked unknown.
 - **Shipping an iOS app.** App Developer builds and archives on the Mac, uploads to TestFlight, and assigns builds to tester groups. LivingPace is a payday-cycle living-cost app whose data is refreshed from the same shared calendar (read-only).
 - **Morning briefing.** The primary bot gathers due items, calendar context, and specialist updates so the owner does not have to poll every chat.
